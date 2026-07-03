@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>貓狗大戰</title>
+    <link rel="stylesheet" href="style.css?v=20260703-1" />
+  </head>
+  <body>
+    <div id="viewport">
+    <main id="game-root" class="game-shell" aria-label="貓狗大戰雙人數數遊戲">
+      <button class="music-toggle-button" id="musicToggleButton" type="button" aria-label="關閉音樂" aria-pressed="false"></button>
+      <button class="fullscreen-button" id="fullscreenButton" type="button" aria-label="切換全螢幕">⛶</button>
+
+      <section class="screen screen-start is-active" id="startScreen">
+        <img class="home-art home-center-panel" src="assets/UI/首頁/大面板.png" alt="" aria-hidden="true" />
+        <img class="home-art home-top-title" src="assets/UI/首頁/遊戲上標題.png" alt="雙人對戰數數遊戲" />
+        <img class="home-art home-main-title" src="assets/Image/遊戲主題素材/遊戲標題.png" alt="貓狗大戰" />
+
+        <div class="home-player home-player-left" aria-label="玩家 1 狗狗操作說明">
+          <img class="home-player-bg" src="assets/UI/首頁/P1_底圖.png" alt="" aria-hidden="true" />
+          <div class="home-player-name home-player-name-dog" data-player-name="dog" aria-hidden="true">狗狗</div>
+          <img class="home-player-light-frame" src="assets/UI/首頁/P1_底圖_淺色框.png" alt="" aria-hidden="true" />
+          <div class="home-avatar-frame">
+            <img class="home-player-avatar" data-player-avatar="dog" src="assets/Image/遊戲主題素材/P1_頭像.png" alt="狗狗玩家" />
+          </div>
+          <img class="home-player-controls" src="assets/UI/首頁/首頁_P1_操作說明.png" alt="A 減少數量，D 增加數量，S 確定答案" />
+        </div>
+
+        <div class="home-player home-player-right" aria-label="玩家 2 貓咪操作說明">
+          <img class="home-player-bg" src="assets/UI/首頁/P2_底圖.png" alt="" aria-hidden="true" />
+          <div class="home-player-name home-player-name-cat" data-player-name="cat" aria-hidden="true">貓咪</div>
+          <img class="home-player-light-frame" src="assets/UI/首頁/P2_底圖_淺色框.png" alt="" aria-hidden="true" />
+          <div class="home-avatar-frame">
+            <img class="home-player-avatar" data-player-avatar="cat" src="assets/Image/遊戲主題素材/P2_頭像.png" alt="貓咪玩家" />
+          </div>
+          <img class="home-player-controls" src="assets/UI/首頁/首頁_P2_操作說明.png" alt="左方向鍵減少數量，右方向鍵增加數量，下方向鍵確定答案" />
+        </div>
+
+        <img class="home-art home-copy-image" src="assets/UI/首頁/首頁_說明文字.png" alt="請根據題目與圖片，判斷最終答案數量！誰最快答對，誰就得分！" />
+
+        <button class="home-mode-button" id="modeToggle" type="button" aria-pressed="false">
+          <span class="mode-label">5戰3勝</span>
+        </button>
+
+        <div class="home-mode-note">
+          <img src="assets/UI/首頁/首頁_模式說明底圖.png" alt="" aria-hidden="true" />
+          <p id="modeNote">遊戲模式：題目一共 5 題，先拿 3 分獲勝</p>
+        </div>
+
+        <button class="home-start-button" id="startButton" type="button" aria-label="開始遊戲">
+          <span>開始遊戲</span>
+        </button>
+
+        <p class="home-bgm-credit">BGM：OtoLogic https://otologic.jp/</p>
+      </section>
+
+      <section class="screen screen-game" id="gameScreen">
+        <header class="top-bar">
+          <div class="round-pill">第 <span id="roundNumber">1</span> / <span id="totalRounds">5</span> 回合</div>
+          <div class="score-pill"><span data-player-name="dog">狗狗</span> <span id="dogScoreTop">0</span> : <span id="catScoreTop">0</span> <span data-player-name="cat">貓咪</span></div>
+        </header>
+
+        <aside class="player-panel game-player-panel dog-panel" aria-label="狗狗答題面板">
+          <div class="player-heading">
+            <div class="player-number" data-player-number="dog">玩家 1</div>
+            <h2 data-player-name="dog">狗狗</h2>
+          </div>
+          <div class="player-avatar-stage">
+            <img data-player-avatar="dog" src="assets/Image/遊戲主題素材/P1_頭像.png" alt="狗狗玩家" />
+          </div>
+          <button class="confirm-button" id="dogSubmit" type="button"><span>確定</span></button>
+          <div class="select-label">請選擇數量</div>
+          <div class="number-box" id="dogAnswer">0</div>
+          <div class="control-row">
+            <button class="step-button" id="dogMinus" type="button" aria-label="狗狗數量減一"><span>−</span></button>
+            <button class="step-button" id="dogPlus" type="button" aria-label="狗狗數量加一"><span>+</span></button>
+          </div>
+          <img class="keys-guide" data-player-guide="dog" src="assets/UI/遊戲畫面/遊戲畫面_P1_說明框.png" alt="A 減少，D 增加，S 確定" />
+          <div class="feedback" id="dogFeedback" aria-live="polite"></div>
+        </aside>
+
+        <section class="center-area">
+          <div class="question-card">
+            <p id="questionText">請數一數畫面中有幾個物件？</p>
+          </div>
+          <div class="pond-frame">
+            <div class="pond" id="pond" aria-label="題目物件區"></div>
+          </div>
+        </section>
+
+        <aside class="player-panel game-player-panel cat-panel" aria-label="貓咪答題面板">
+          <div class="player-heading">
+            <div class="player-number" data-player-number="cat">玩家 2</div>
+            <h2 data-player-name="cat">貓咪</h2>
+          </div>
+          <div class="player-avatar-stage">
+            <img data-player-avatar="cat" src="assets/Image/遊戲主題素材/P2_頭像.png" alt="貓咪玩家" />
+          </div>
+          <button class="confirm-button" id="catSubmit" type="button"><span>確定</span></button>
+          <div class="select-label">請選擇數量</div>
+          <div class="number-box" id="catAnswer">0</div>
+          <div class="control-row">
+            <button class="step-button" id="catMinus" type="button" aria-label="貓咪數量減一"><span>−</span></button>
+            <button class="step-button" id="catPlus" type="button" aria-label="貓咪數量加一"><span>+</span></button>
+          </div>
+          <img class="keys-guide" data-player-guide="cat" src="assets/UI/遊戲畫面/遊戲畫面_P2_說明框.png" alt="左方向鍵減少，右方向鍵增加，下方向鍵確定" />
+          <div class="feedback" id="catFeedback" aria-live="polite"></div>
+        </aside>
+      </section>
+
+      <section class="screen screen-result" id="roundResultScreen">
+        <header class="top-bar result-top-bar">
+          <div class="round-pill">第 <span id="resultRoundNumber">1</span> / <span id="resultTotalRounds">5</span> 回合</div>
+          <div class="score-pill"><span data-player-name="dog">狗狗</span> <span id="dogResultScoreTop">0</span> : <span id="catResultScoreTop">0</span> <span data-player-name="cat">貓咪</span></div>
+        </header>
+        <div class="result-grid">
+          <aside class="player-panel result-side dog-panel">
+            <div class="player-heading">
+              <div class="player-number" data-player-number="dog">玩家 1</div>
+              <h2 data-player-name="dog">狗狗</h2>
+            </div>
+            <div class="player-avatar-stage">
+              <img data-player-avatar="dog" src="assets/Image/遊戲主題素材/P1_頭像.png" alt="狗狗玩家" />
+            </div>
+            <img class="round-star-deco" id="dogRoundStarDeco" src="assets/UI/結算畫面/結算畫面_勝利方星號裝飾.png" alt="" aria-hidden="true" />
+            <img class="round-status-image" id="dogRoundStatusImage" src="assets/UI/結算畫面/結算畫面_勝利方圖示.png" alt="" aria-hidden="true" />
+            <img class="round-score-label" src="assets/UI/結算畫面/結算畫面_P1得分說明.png" alt="本回合得分" />
+            <div class="result-badge" id="dogRoundBadge">0</div>
+          </aside>
+
+          <div class="result-panel">
+            <img class="result-title-image" src="assets/UI/結算畫面/結算畫面_標題.png" alt="本回合結果" />
+            <div class="round-result-body">
+              <div class="result-preview" id="resultPreview" aria-label="本回合題目縮圖"></div>
+              <div class="answer-list">
+                <div><span>正確答案：</span><strong id="correctAnswer">0</strong></div>
+                <div><span><span data-player-name="dog">狗狗</span>回答：</span><strong id="dogResultAnswer">0</strong></div>
+                <div><span><span data-player-name="cat">貓咪</span>回答：</span><strong id="catResultAnswer">0</strong></div>
+              </div>
+            </div>
+            <p class="winner-line" id="roundWinnerText">狗狗答對！狗狗得 1 分！</p>
+            <button class="primary-button next-round-button" id="nextRoundButton" type="button"><span>下一回合</span></button>
+          </div>
+
+          <aside class="player-panel result-side cat-panel">
+            <div class="player-heading">
+              <div class="player-number" data-player-number="cat">玩家 2</div>
+              <h2 data-player-name="cat">貓咪</h2>
+            </div>
+            <div class="player-avatar-stage">
+              <img data-player-avatar="cat" src="assets/Image/遊戲主題素材/P2_頭像.png" alt="貓咪玩家" />
+            </div>
+            <img class="round-star-deco" id="catRoundStarDeco" src="assets/UI/結算畫面/結算畫面_勝利方星號裝飾.png" alt="" aria-hidden="true" />
+            <img class="round-status-image" id="catRoundStatusImage" src="assets/UI/結算畫面/結算畫面_答錯方圖示.png" alt="" aria-hidden="true" />
+            <img class="round-score-label" src="assets/UI/結算畫面/結算畫面_P2得分說明.png" alt="本回合得分" />
+            <div class="result-badge" id="catRoundBadge">0</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen screen-final" id="finalScreen">
+        <img class="final-super-title" src="assets/UI/首頁/遊戲上標題.png" alt="雙人對戰數數遊戲" />
+        <div class="final-grid">
+          <aside class="player-panel final-side dog-panel" id="dogFinalCard">
+            <div class="player-heading">
+              <div class="player-number" data-player-number="dog">玩家 1</div>
+              <h2 data-player-name="dog">狗狗</h2>
+            </div>
+            <div class="player-avatar-stage">
+              <img data-player-avatar="dog" src="assets/Image/遊戲主題素材/P1_頭像.png" alt="狗狗玩家" />
+            </div>
+            <img class="final-side-emblem" id="dogFinalEmblem" src="assets/UI/遊戲結束/遊戲結束_獲勝圖標.png" alt="" aria-hidden="true" />
+            <img class="final-side-status" id="dogFinalStatusImage" src="assets/UI/遊戲結束/遊戲結束_P1_獲勝圖.png" alt="獲勝" />
+          </aside>
+
+          <div class="final-panel">
+            <img class="final-deco" src="assets/UI/遊戲結束/遊戲結束_彩帶裝飾.png" alt="" aria-hidden="true" />
+            <img class="final-title-image" src="assets/UI/遊戲結束/遊戲結束_標題.png" alt="最終結果" />
+            <div class="final-score">
+              <div><span data-player-name="dog">狗狗</span>：<strong id="dogFinalScore">0</strong> 分</div>
+              <div><span data-player-name="cat">貓咪</span>：<strong id="catFinalScore">0</strong> 分</div>
+            </div>
+            <div class="final-result-lockup">
+              <img id="finalResultIcon" src="assets/UI/遊戲結束/遊戲結束_獲勝圖標.png" alt="" aria-hidden="true" />
+              <p class="winner-line" id="finalWinnerText">狗狗獲勝！</p>
+            </div>
+            <div class="final-actions">
+              <button class="primary-button play-again-button" id="playAgainButton" type="button"><span>再玩一次</span></button>
+              <button class="home-button" id="homeButton" type="button"><span>回到首頁</span></button>
+            </div>
+          </div>
+
+          <aside class="player-panel final-side cat-panel" id="catFinalCard">
+            <div class="player-heading">
+              <div class="player-number" data-player-number="cat">玩家 2</div>
+              <h2 data-player-name="cat">貓咪</h2>
+            </div>
+            <div class="player-avatar-stage">
+              <img data-player-avatar="cat" src="assets/Image/遊戲主題素材/P2_頭像.png" alt="貓咪玩家" />
+            </div>
+            <img class="final-side-emblem" id="catFinalEmblem" src="assets/UI/遊戲結束/遊戲結束_失敗圖標.png" alt="" aria-hidden="true" />
+            <img class="final-side-status" id="catFinalStatusImage" src="assets/UI/遊戲結束/遊戲結束_P2_失敗圖.png" alt="失敗" />
+          </aside>
+        </div>
+      </section>
+    </main>
+    </div>
+
+    <script src="audio.js?v=20260629-3"></script>
+    <script src="app.js?v=20260703-1"></script>
+  </body>
+</html>

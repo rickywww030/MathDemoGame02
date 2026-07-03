@@ -1,0 +1,1932 @@
+﻿:root {
+  --blue: #0876e8;
+  --blue-dark: #0246ad;
+  --red: #ef3028;
+  --red-dark: #a91512;
+  --cream: #fff7dd;
+  --ink: #3a2118;
+  --green: #24a857;
+  --panel-border: rgba(220, 255, 248, 0.96);
+  --panel-surface: rgba(248, 255, 251, 0.94);
+  --aqua-line: #8ee7dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  background: linear-gradient(180deg, #88d9ff 0%, #58ceaa 48%, #0f91be 100%);
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #88d9ff 0%, #58ceaa 48%, #0f91be 100%);
+}
+
+button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.game-shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center;
+  overflow: hidden;
+  background: none;
+  border: 6px solid rgba(226, 255, 249, 0.84);
+  box-shadow: 0 18px 55px rgba(6, 48, 66, 0.28);
+}
+
+.fullscreen-button,
+.music-toggle-button {
+  position: absolute;
+  top: 1.4%;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  aspect-ratio: 1;
+  color: #0a5076;
+  font-size: 60px;
+  font-weight: 950;
+  line-height: 1;
+  background: rgba(243, 255, 252, 0.9);
+  border: 6px solid rgba(226, 255, 249, 0.92);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 64, 88, 0.22);
+  text-shadow: none;
+}
+
+.fullscreen-button {
+  right: 1.4%;
+}
+
+.music-toggle-button {
+  right: calc(1.4% + 132px);
+  font-size: 0;
+}
+
+.music-toggle-button.is-muted {
+  color: #d90f0a;
+}
+
+.music-toggle-button::before {
+  content: "";
+  width: 55px;
+  height: 55px;
+  background: url("assets/UI/首頁/有音符號.png?v=20260628-60") center / contain no-repeat;
+}
+
+.music-toggle-button.is-muted::before {
+  background-image: url("assets/UI/首頁/靜音符號.png?v=20260628-60");
+}
+
+.fullscreen-button:hover,
+.music-toggle-button:hover {
+  filter: brightness(1.04);
+}
+
+.game-shell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(72, 185, 255, 0.06), rgba(87, 201, 119, 0.04) 42%, rgba(0, 140, 190, 0.06)),
+    var(--game-bg-image, none);
+  background-size: cover;
+  background-position: center;
+}
+
+.game-shell::after {
+  content: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.game-shell::after {
+  bottom: 1.4%;
+  height: 12%;
+  background-image: none;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  padding: 1.3%;
+}
+
+.screen.is-active {
+  display: grid;
+}
+
+.screen-start {
+  display: none;
+  padding: 0;
+}
+
+.screen-start.is-active {
+  display: block;
+}
+
+.home-art,
+.home-player,
+.home-mode-note,
+.home-mode-button,
+.home-start-button,
+.home-copy-image {
+  position: absolute;
+}
+
+.home-art {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-center-panel {
+  left: 50%;
+  top: 163px;
+  width: 1149px;
+  height: 713px;
+  transform: translateX(-50%);
+}
+
+.home-top-title {
+  left: 50%;
+  top: 88px;
+  width: 638px;
+  height: 133px;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.home-main-title {
+  left: 50%;
+  top: 230px;
+  width: 1090px;
+  height: 261px;
+  overflow: hidden;
+  object-fit: contain;
+  object-position: center;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.home-deco {
+  left: 24.6%;
+  top: 43.9%;
+  width: 51.25%;
+  height: 6.3%;
+  z-index: 3;
+}
+
+.home-player {
+  top: 95px;
+  width: 354px;
+  height: 935px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.home-player-left {
+  left: 15px;
+}
+
+.home-player-right {
+  right: 15px;
+}
+
+.home-player-bg,
+.home-player-name,
+.home-avatar-frame,
+.home-player-avatar,
+.home-player-light-frame,
+.home-player-controls {
+  position: absolute;
+  display: block;
+  user-select: none;
+}
+
+.home-player-bg {
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.home-player-light-frame {
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: 53.48%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.home-player-name {
+  left: 50%;
+  top: 65px;
+  z-index: 4;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 62px;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.34),
+    0 0 8px rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+}
+
+.home-avatar-frame {
+  left: 0;
+  top: 131px;
+  z-index: 2;
+  width: 100%;
+  height: 304px;
+  overflow: hidden;
+}
+
+.home-player-avatar {
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  width: 305px;
+  height: 304px;
+  max-width: none;
+  object-position: center bottom;
+  object-fit: cover;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0.45em 0.18em rgba(46, 34, 13, 0.18));
+}
+
+.home-player-controls {
+  left: 50%;
+  bottom: 4.4%;
+  z-index: 3;
+  width: 90.11%;
+  height: 45.67%;
+  object-fit: contain;
+  transform: translateX(-50%);
+}
+
+.home-copy-image {
+  left: 50%;
+  top: 484px;
+  z-index: 4;
+  width: 982px;
+  height: auto;
+  margin: 0;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.home-mode-button {
+  left: 50%;
+  top: 623px;
+  z-index: 5;
+  width: 492px;
+  height: 133px;
+  padding: 0;
+  transform: translateX(-50%);
+  color: #fff;
+  background: url("assets/UI/首頁/首頁_模式按鈕.png") center / contain no-repeat;
+  border: 0;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.mode-label {
+  position: absolute;
+  left: 30%;
+  right: 6%;
+  top: 48.5%;
+  transform: translateY(-50%);
+  display: block;
+  color: #fff;
+  font-size: 60px;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow:
+    0 3px 0 rgba(84, 41, 14, 0.72),
+    0 0 10px rgba(0, 117, 118, 0.24);
+  pointer-events: none;
+}
+
+.home-mode-button:hover,
+.home-start-button:hover {
+  filter: brightness(1.04);
+}
+
+.home-mode-button:active,
+.home-start-button:active {
+  transform: translate(-50%, 2px);
+}
+
+.home-mode-button[aria-pressed="true"] {
+  color: #f4fffe;
+}
+
+.home-mode-note {
+  left: 50%;
+  top: 723px;
+  z-index: 4;
+  width: 978px;
+  height: 117px;
+  transform: translateX(-50%);
+}
+
+.home-mode-note img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-mode-note p {
+  position: absolute;
+  left: 50%;
+  top: 54.3%;
+  width: 82%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #7b432c;
+  font-size: 35px;
+  font-weight: 950;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.home-start-button {
+  left: 50%;
+  bottom: 49px;
+  z-index: 6;
+  width: 534px;
+  height: 135px;
+  padding: 0;
+  transform: translateX(-50%);
+  background: url("assets/UI/首頁/首頁_開始遊戲.png") center / contain no-repeat;
+  border: 0;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.home-start-button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.home-bgm-credit {
+  position: absolute;
+  right: 28px;
+  bottom: 9px;
+  z-index: 5;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(0, 55, 80, 0.55);
+}
+
+.side-card,
+.player-panel,
+.home-panel,
+.question-card,
+.result-panel,
+.final-panel {
+  border: 6px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 4px 0 rgba(11, 91, 102, 0.16),
+    0 15px 28px rgba(0, 67, 105, 0.18);
+}
+
+.side-card {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  min-height: 72%;
+  padding: 5.4% 5%;
+  border-radius: 8px;
+}
+
+.dog-card,
+.dog-panel {
+  color: var(--blue-dark);
+  background: linear-gradient(#006eee, #41c5ff 30%, #e9fbff 30.5% 100%);
+  border-color: #0f8cff;
+}
+
+.cat-card,
+.cat-panel {
+  color: var(--red-dark);
+  background: linear-gradient(#f53329, #ff9b8a 30%, #fff0e9 30.5% 100%);
+  border-color: #ff443a;
+}
+
+.player-label {
+  font-weight: 900;
+  font-size: 26px;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.24);
+}
+
+.side-card h2,
+.player-panel h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 62px;
+  line-height: 1;
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.28),
+    0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.character {
+  display: grid;
+  place-items: center;
+  width: 78%;
+  aspect-ratio: 1;
+  margin: 5% auto;
+  font-size: 148px;
+  line-height: 1;
+}
+
+.character img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 2px rgba(46, 34, 13, 0.22));
+}
+
+.character span {
+  grid-area: 1 / 1;
+}
+
+.compact {
+  width: 60%;
+  margin: 2% auto 3%;
+  font-size: 82px;
+}
+
+.key-row {
+  display: flex;
+  gap: 6%;
+  width: 92%;
+  justify-content: center;
+  margin-top: 5%;
+}
+
+kbd {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  aspect-ratio: 1;
+  color: currentColor;
+  font-size: 42px;
+  font-weight: 950;
+  background: #fff;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.side-card p {
+  width: 100%;
+  margin: 6% 0 0;
+  padding: 4%;
+  font-size: 20px;
+  font-weight: 900;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 8px;
+}
+
+.home-panel {
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  padding: 4% 5%;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(236, 255, 249, 0.9));
+  border-color: var(--panel-border);
+  border-radius: 8px;
+}
+
+.mini-title {
+  display: inline-grid;
+  place-items: center;
+  min-height: 64px;
+  padding: 0 6%;
+  margin-top: -8%;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 950;
+  background: linear-gradient(#2286ff, #004dbe);
+  border: 4px solid rgba(229, 255, 252, 0.94);
+  border-radius: 8px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+
+.home-panel h1,
+.result-panel h1,
+.final-panel h1 {
+  margin: 5% 0 1%;
+  color: #e52520;
+  font-size: 122px;
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-shadow:
+    0 3px 0 #fff,
+    0 7px 0 #74300c,
+    0 10px 12px rgba(0, 0, 0, 0.22);
+}
+
+.home-panel h1::first-letter,
+.final-panel h1::first-letter {
+  color: var(--blue);
+}
+
+.tagline {
+  margin: 2% 0 4%;
+  font-size: 31px;
+  font-weight: 950;
+  line-height: 1.45;
+}
+
+.mode-toggle {
+  min-width: 42%;
+  min-height: 52px;
+  margin-bottom: 2%;
+  padding: 1.2% 4%;
+  color: #0a5076;
+  font-size: 25px;
+  font-weight: 950;
+  background: rgba(238, 255, 252, 0.95);
+  border: 3px solid rgba(126, 216, 205, 0.68);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 rgba(0, 96, 108, 0.16);
+}
+
+.mode-toggle[aria-pressed="true"] {
+  color: #0f5c2b;
+  background: rgba(235, 255, 240, 0.96);
+  border-color: rgba(91, 198, 118, 0.65);
+}
+
+.mode-note {
+  width: 86%;
+  margin: 0 0 3%;
+  color: #35655e;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.primary-button,
+.home-button,
+.confirm-button,
+.step-button {
+  color: #fff;
+  font-weight: 950;
+  border-radius: 8px;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.primary-button {
+  min-width: 44%;
+  padding: 2.4% 7%;
+  font-size: 62px;
+  background: linear-gradient(#35dbc4, #078fb3);
+  border: 4px solid rgba(226, 255, 249, 0.96);
+  box-shadow: 0 6px 0 rgba(0, 84, 112, 0.55), 0 13px 18px rgba(0, 74, 96, 0.18);
+}
+
+.primary-button:hover,
+.home-button:hover,
+.confirm-button:hover,
+.step-button:hover {
+  filter: brightness(1.05);
+}
+
+.primary-button:active,
+.home-button:active,
+.confirm-button:active,
+.step-button:active {
+  transform: translateY(3px);
+}
+
+.step-button.is-key-pressed {
+  transform: translateY(3px);
+}
+
+.hint {
+  width: 90%;
+  margin: 4% 0 0;
+  padding: 2.4%;
+  font-size: 19px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(143, 224, 211, 0.75);
+  border-radius: 8px;
+}
+
+.screen-game {
+  grid-template-columns: 20% 1fr 20%;
+  grid-template-rows: 8.2% 1fr;
+  gap: 1.2%;
+}
+
+.top-bar {
+  grid-column: 1 / -1;
+  position: relative;
+  display: block;
+  padding: 0;
+}
+
+.top-bar .round-pill,
+.top-bar .score-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  position: absolute;
+  top: 50%;
+  width: 360px;
+  height: 54px;
+  padding: 0 1.5%;
+  color: #fff;
+  font-size: 29px;
+  font-weight: 950;
+  white-space: nowrap;
+  background: linear-gradient(#0d84ff, #003fb2);
+  border: 4px solid rgba(226, 255, 249, 0.95);
+  border-radius: 8px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.top-bar .round-pill {
+  left: 6%;
+  transform: translateY(-50%);
+}
+
+.top-bar .score-pill {
+  right: 6%;
+  transform: translateY(-50%);
+  color: #064bad;
+  background: linear-gradient(#fffefa, #fff3d2);
+}
+
+.top-bar .score-pill span:first-of-type {
+  color: var(--blue);
+}
+
+.top-bar .score-pill span:last-of-type {
+  color: var(--red);
+}
+
+.result-panel .round-pill {
+  position: static;
+  width: min(58%, 360px);
+  min-height: 54px;
+  margin: 0 0 1%;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  color: #fff;
+  font-size: 29px;
+  font-weight: 950;
+  white-space: nowrap;
+  background: linear-gradient(#0d84ff, #003fb2);
+  border: 4px solid rgba(226, 255, 249, 0.95);
+  border-radius: 8px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.player-panel {
+  display: grid;
+  grid-template-rows: auto auto auto auto auto auto minmax(18px, auto);
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+  padding: 3.5% 4%;
+  border-radius: 8px;
+}
+
+.confirm-button {
+  width: 86%;
+  min-height: 62px;
+  font-size: 44px;
+  border: 3px solid rgba(0, 0, 0, 0.16);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.24);
+}
+
+.dog-panel .confirm-button,
+.dog-panel .step-button {
+  background: linear-gradient(#1dc7ff, #005adc);
+}
+
+.cat-panel .confirm-button,
+.cat-panel .step-button {
+  background: linear-gradient(#ff5b3c, #cc0d08);
+}
+
+.select-label {
+  margin-top: 3%;
+  font-size: 20px;
+  font-weight: 950;
+}
+
+.number-box {
+  display: grid;
+  place-items: center;
+  width: 90%;
+  min-height: 82px;
+  margin: 2% 0;
+  color: currentColor;
+  font-size: 70px;
+  font-weight: 950;
+  line-height: 1;
+  background: #fff;
+  border: 3px solid rgba(16, 122, 194, 0.28);
+  border-radius: 8px;
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10%;
+  width: 90%;
+}
+
+.step-button {
+  display: grid;
+  place-items: center;
+  min-height: 68px;
+  font-size: 72px;
+  line-height: 0.8;
+  border: 3px solid rgba(0, 0, 0, 0.18);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24);
+}
+
+.keys {
+  width: 100%;
+  margin-top: 3%;
+  padding: 3%;
+  font-size: 14px;
+  font-weight: 950;
+  text-align: center;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+}
+
+.feedback {
+  min-height: 23px;
+  margin-top: 2%;
+  color: #812005;
+  font-size: 15px;
+  font-weight: 950;
+  text-align: center;
+}
+
+.center-area {
+  display: grid;
+  grid-template-rows: 26% 1fr;
+  min-width: 0;
+  gap: 2%;
+}
+
+.question-card {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 1%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(237, 255, 250, 0.9));
+  border-color: var(--panel-border);
+  border-radius: 8px;
+}
+
+.question-card h2 {
+  margin: 0;
+  font-size: 62px;
+  line-height: 1.05;
+}
+
+.question-card p {
+  margin: 1% 0 0;
+  font-size: 54px;
+  font-weight: 950;
+}
+
+.pond-frame {
+  min-height: 0;
+  padding: 1.6%;
+  background: linear-gradient(180deg, rgba(232, 255, 249, 0.96), rgba(137, 224, 214, 0.94));
+  border-radius: 8px;
+  box-shadow: 0 5px 0 rgba(0, 98, 112, 0.18);
+}
+
+.pond {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 5px solid rgba(239, 255, 251, 0.95);
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02)),
+    url("assets/Image/題庫素材/題目圖片.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.pond::before,
+.pond::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pond::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 95, 150, 0.03));
+}
+
+.frog {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--object-size, 68px);
+  aspect-ratio: 1;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+}
+
+.frog::before {
+  content: none;
+}
+
+.frog img {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: none;
+  max-height: none;
+  filter: drop-shadow(0 4px 2px rgba(0, 72, 44, 0.25));
+}
+
+.frog.is-landscape-object img {
+  width: auto;
+  height: 100%;
+}
+
+.frog.is-portrait-object img {
+  width: 100%;
+  height: auto;
+}
+
+.frog.is-square-object img {
+  width: 100%;
+  height: 100%;
+}
+
+.frog span {
+  z-index: 1;
+  font-size: 50px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 0 rgba(0, 78, 32, 0.24));
+}
+
+.screen-result,
+.screen-final {
+  align-items: center;
+}
+
+.result-grid,
+.final-grid {
+  display: grid;
+  grid-template-columns: 21% 1fr 21%;
+  gap: 2.4%;
+  width: 100%;
+  height: 92%;
+  align-items: center;
+}
+
+.result-side,
+.final-side {
+  min-height: 86%;
+}
+
+.result-panel,
+.final-panel {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 3%;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(235, 255, 249, 0.92));
+  border-color: var(--panel-border);
+  border-radius: 8px;
+}
+
+.result-panel h1,
+.final-panel h1 {
+  margin: 2% 0 1%;
+  font-size: 74px;
+}
+
+.answer-list {
+  display: grid;
+  gap: 13px;
+  width: 100%;
+  margin: 0;
+}
+
+.round-result-body {
+  display: grid;
+  grid-template-columns: minmax(180px, 42%) 1fr;
+  align-items: stretch;
+  gap: 3%;
+  width: min(90%, 760px);
+  margin: 2% 0;
+}
+
+.result-preview {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  overflow: hidden;
+  --object-size: 9%;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02)),
+    url("assets/Image/題庫素材/題目圖片.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 4px solid rgba(239, 255, 251, 0.96);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px rgba(82, 188, 190, 0.18), 0 5px 0 rgba(0, 98, 112, 0.12);
+}
+
+.result-preview .frog {
+  width: var(--object-size);
+}
+
+.result-preview .frog img {
+  filter: drop-shadow(0 2px 1px rgba(0, 72, 44, 0.24));
+}
+
+.answer-list div,
+.final-score {
+  padding: 1.4% 5%;
+  font-size: 34px;
+  font-weight: 950;
+  background: #fff;
+  border: 3px solid rgba(121, 209, 199, 0.28);
+  border-radius: 8px;
+}
+
+.answer-list div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.answer-list strong,
+.final-score strong {
+  font-size: 45px;
+}
+
+.winner-line {
+  width: 90%;
+  margin: 2% 0 3%;
+  padding: 1.6%;
+  color: var(--blue-dark);
+  font-size: 40px;
+  font-weight: 950;
+  background: linear-gradient(180deg, rgba(229, 255, 250, 0.96), rgba(183, 244, 231, 0.9));
+  border-radius: 8px;
+}
+
+.result-badge,
+.final-medal {
+  width: 94%;
+  margin-top: 7%;
+  padding: 7% 3%;
+  color: #fff;
+  font-size: 48px;
+  font-weight: 950;
+  text-align: center;
+  background: linear-gradient(#1bc9ff, #0759d8);
+  border-radius: 8px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+}
+
+.result-panel .primary-button {
+  min-width: 34%;
+  padding: 1.6% 5%;
+  font-size: 42px;
+}
+
+.cat-card .result-badge,
+.cat-card .final-medal {
+  background: linear-gradient(#ff6a4c, #d40d09);
+}
+
+.final-score {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  width: 88%;
+  margin: 3% 0;
+}
+
+.final-actions {
+  display: flex;
+  justify-content: center;
+  gap: 4%;
+  width: 100%;
+}
+
+.final-actions .primary-button,
+.home-button {
+  min-width: 32%;
+  padding: 2% 5%;
+  font-size: 44px;
+}
+
+.home-button {
+  background: linear-gradient(#64df67, #16a42f);
+  border: 4px solid #0b8020;
+  box-shadow: 0 7px 0 #086719, 0 13px 18px rgba(4, 77, 17, 0.22);
+}
+
+.is-loser {
+  filter: grayscale(0.25) saturate(0.7);
+}
+
+/* Asset-driven game screens */
+.screen-game,
+.screen-result,
+.screen-final {
+  display: none;
+  padding: 0;
+}
+
+.screen-game.is-active,
+.screen-result.is-active,
+.screen-final.is-active {
+  display: block;
+}
+
+.top-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.top-bar .round-pill,
+.top-bar .score-pill,
+.result-panel .round-pill {
+  position: absolute;
+  top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 106px;
+  margin: 0;
+  padding: 0 34px 10px;
+  color: #fff;
+  font-size: 45px;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  background: center / contain no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: 0 3px 0 rgba(0, 39, 124, 0.5), 0 0 6px rgba(255, 255, 255, 0.36);
+}
+
+.top-bar .round-pill,
+.result-panel .round-pill {
+  left: 380px;
+  width: 392px;
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_回合底圖.png");
+  transform: none;
+}
+
+.top-bar .score-pill {
+  left: 1097px;
+  right: auto;
+  top: 23.5px;
+  width: 431px;
+  height: 95px;
+  padding: 0 44px 8px;
+  color: #004fc5;
+  font-size: 40px;
+  gap: 18px;
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_目前比分.png");
+  transform: none;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.top-bar .score-pill span:nth-of-type(2) {
+  color: #004fc5;
+  font-size: 62px;
+}
+
+.top-bar .score-pill span:nth-of-type(3) {
+  color: #d90f0a;
+  font-size: 62px;
+}
+
+.player-panel {
+  position: absolute;
+  top: 95px;
+  z-index: 3;
+  display: block;
+  width: 354px;
+  height: 935px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: center / 100% 100% no-repeat;
+}
+
+.dog-panel {
+  left: 15px;
+  color: #005ad8;
+  background-image: url("assets/UI/首頁/P1_底圖.png");
+}
+
+.cat-panel {
+  right: 15px;
+  color: #e72d2d;
+  background-image: url("assets/UI/首頁/P2_底圖.png");
+}
+
+.player-heading {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 100%;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.34), 0 0 8px rgba(255, 255, 255, 0.48);
+}
+
+.player-number {
+  display: none;
+  font-size: 35px;
+  font-weight: 950;
+  line-height: 1.05;
+}
+
+.player-heading h2 {
+  margin: 45px 0 0;
+  color: #fff;
+  font-size: 62px;
+  line-height: 0.95;
+}
+
+.player-avatar-stage {
+  position: absolute;
+  left: 0;
+  top: 131px;
+  width: 100%;
+  height: 304px;
+  overflow: hidden;
+}
+
+.player-avatar-stage img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 305px;
+  height: 304px;
+  max-width: none;
+  object-fit: cover;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 2px rgba(46, 34, 13, 0.22));
+}
+
+.game-player-panel .confirm-button {
+  position: absolute;
+  left: 50%;
+  top: 448px;
+  width: 277px;
+  height: 92px;
+  min-height: 0;
+  padding: 0;
+  background: center / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+  transform: translateX(-50%);
+  touch-action: none;
+}
+
+.dog-panel .confirm-button {
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_P1_確定按鈕.png");
+}
+
+.cat-panel .confirm-button {
+  width: 265px;
+  height: 93px;
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_P2_確定按鈕.png");
+}
+
+.game-player-panel .confirm-button:active {
+  transform: translate(-50%, 3px);
+}
+
+.game-player-panel .confirm-button.is-key-pressed {
+  transform: translate(-50%, 3px);
+}
+
+.confirm-button span,
+.step-button span,
+.next-round-button span,
+.play-again-button span,
+.home-button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.game-player-panel .select-label {
+  display: none;
+  top: 596px;
+}
+
+.game-player-panel .number-box {
+  position: absolute;
+  left: 50%;
+  top: 554px;
+  display: grid;
+  place-items: center;
+  width: 282px;
+  height: 143px;
+  min-height: 0;
+  margin: 0;
+  padding: 35px 0 0;
+  color: currentColor;
+  font-size: 88px;
+  font-weight: 950;
+  line-height: 1;
+  background: center / contain no-repeat;
+  border: 0;
+  border-radius: 0;
+  transform: translateX(-50%);
+}
+
+.dog-panel .number-box {
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_P1_數量框.png");
+}
+
+.cat-panel .number-box {
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_P2_數量框.png");
+}
+
+.game-player-panel .control-row {
+  position: absolute;
+  left: 50%;
+  top: 705px;
+  display: flex;
+  gap: 26px;
+  width: auto;
+  transform: translateX(-50%);
+}
+
+.step-button {
+  width: 126px;
+  height: 90px;
+  min-height: 0;
+  padding: 0;
+  background: center / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+  touch-action: none;
+}
+
+.dog-panel .step-button:first-child {
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_P1_減號按鈕.png");
+}
+
+.dog-panel .step-button:last-child {
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_P1_加號按鈕.png");
+}
+
+.cat-panel .step-button:first-child {
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_P2_減號按鈕.png");
+}
+
+.cat-panel .step-button:last-child {
+  background-image: url("assets/UI/遊戲畫面/遊戲畫面_P2_加號按鈕.png");
+}
+
+.keys-guide {
+  position: absolute;
+  left: 50%;
+  top: 803px;
+  width: 276px;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.feedback {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  min-height: 76px;
+  margin: 0;
+  padding: 0 28px;
+  color: #d71919;
+  font-size: 25px;
+  font-weight: 950;
+  line-height: 1.05;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.center-area {
+  position: absolute;
+  left: 380px;
+  top: 132px;
+  display: block;
+  width: 1148px;
+  height: 895px;
+}
+
+.question-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1148px;
+  height: 235px;
+  padding: 26px 90px 38px;
+  text-align: center;
+  background: url("assets/UI/遊戲畫面/遊戲畫面_題目底圖.png") center / contain no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.question-card p {
+  margin: 0;
+  color: #6b3a27;
+  font-size: 54px;
+  font-weight: 950;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+.pond-frame {
+  position: absolute;
+  left: -3.5px;
+  top: 238px;
+  width: 1155px;
+  height: 664px;
+  min-height: 0;
+  padding: 20px 24px 21px 25px;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.pond-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: url("assets/UI/遊戲畫面/遊戲畫面_圖題外框.png") center / contain no-repeat;
+}
+
+.pond {
+  position: relative;
+  z-index: 1;
+  width: 1106px;
+  height: 623px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  isolation: isolate;
+}
+
+.pond::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--question-bg-image, url("assets/Image/題庫素材/題目圖片.jpg")) center / cover no-repeat;
+}
+
+.pond::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 95, 150, 0.03));
+}
+
+.frog {
+  width: var(--object-size, 82px);
+  z-index: 2;
+}
+
+.frog img {
+  filter: drop-shadow(0 5px 2px rgba(0, 72, 44, 0.25));
+}
+
+.result-top-bar .round-pill {
+  left: 380px;
+}
+
+.result-grid,
+.final-grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+}
+
+.result-side,
+.final-side {
+  top: 95px;
+  min-height: 0;
+}
+
+.result-panel,
+.final-panel {
+  position: absolute;
+  left: 380px;
+  top: 132px;
+  display: block;
+  width: 1148px;
+  height: 705px;
+  padding: 0;
+  text-align: center;
+  background: url("assets/UI/首頁/大面板.png") center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.result-title-image {
+  position: absolute;
+  left: 50%;
+  top: 45px;
+  width: 805px;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.round-result-body {
+  position: absolute;
+  left: 62px;
+  top: 185px;
+  display: block;
+  width: 1020px;
+  height: 320px;
+  margin: 0;
+}
+
+.result-preview {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 570px;
+  height: 321px;
+  aspect-ratio: auto;
+  --object-size: 9%;
+  border: 4px solid #f0a91c;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--question-bg-image, url("assets/Image/題庫素材/題目圖片.jpg")) center / cover no-repeat;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.72);
+}
+
+.answer-list {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  display: grid;
+  gap: 12px;
+  width: 432px;
+}
+
+.answer-list div {
+  width: 432px;
+  height: 100px;
+  padding: 0 48px 6px 28px;
+  color: #6b3a27;
+  font-size: 43px;
+  font-weight: 950;
+  background: center / contain no-repeat;
+  border: 0;
+  border-radius: 0;
+}
+
+.answer-list div:nth-child(1) {
+  background-image: url("assets/UI/結算畫面/結算畫面_正確答案底框.png");
+}
+
+.answer-list div:nth-child(2) {
+  color: #005ad8;
+  background-image: url("assets/UI/結算畫面/結算畫面_P1回答.png");
+}
+
+.answer-list div:nth-child(3) {
+  color: #e72d2d;
+  background-image: url("assets/UI/結算畫面/結算畫面_P2回答.png");
+}
+
+.answer-list strong {
+  font-size: 70px;
+  line-height: 1;
+}
+
+.result-panel .winner-line {
+  position: absolute;
+  left: 52px;
+  bottom: 34px;
+  display: grid;
+  place-items: center;
+  width: 1045px;
+  height: 147px;
+  margin: 0;
+  padding: 0 70px 10px;
+  color: #005ad8;
+  font-size: 58px;
+  font-weight: 1000;
+  line-height: 1;
+  -webkit-text-stroke: 1px currentColor;
+  paint-order: stroke fill;
+  background: url("assets/UI/結算畫面/結算畫面_答對隊伍底框.png") center / contain no-repeat;
+  border-radius: 0;
+}
+
+.result-panel .winner-line.is-dog-winner {
+  color: #005ad8;
+}
+
+.result-panel .winner-line.is-cat-winner {
+  color: #e72d2d;
+}
+
+.next-round-button {
+  position: absolute;
+  left: 50%;
+  top: 720px;
+  width: 558px;
+  height: 146px;
+  min-width: 0;
+  padding: 0;
+  background: url("assets/UI/結算畫面/結算畫面_下一回合按鈕.png") center / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+  transform: translateX(-50%);
+}
+
+.next-round-button.is-final-result {
+  background-image: url("assets/UI/結算畫面/結算畫面_查看最終結果按鈕.png");
+}
+
+.next-round-button:active {
+  transform: translate(-50%, 3px);
+}
+
+.result-side .round-status-image {
+  position: absolute;
+  left: 24px;
+  top: 408px;
+  width: 307px;
+  height: auto;
+}
+
+.round-star-deco {
+  position: absolute;
+  left: 24px;
+  top: 765px;
+  width: 306px;
+  height: auto;
+  z-index: 4;
+}
+
+.round-score-label {
+  position: absolute;
+  left: 24px;
+  top: 650px;
+  width: 307px;
+  height: auto;
+}
+
+.result-badge {
+  position: absolute;
+  left: 0;
+  top: 725px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: currentColor;
+  font-size: 145px;
+  font-weight: 950;
+  line-height: 1;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.final-panel {
+  top: 160px;
+  width: 1149px;
+  height: 713px;
+  background: url("assets/UI/首頁/大面板.png") center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.final-super-title {
+  position: absolute;
+  left: 50%;
+  top: 87px;
+  z-index: 6;
+  width: 638px;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.final-deco {
+  position: absolute;
+  left: 50%;
+  top: 170px;
+  width: 1078px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.final-title-image {
+  position: absolute;
+  left: 50%;
+  top: 62px;
+  width: 780px;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.final-score {
+  position: absolute;
+  left: 50%;
+  top: 270px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 697px;
+  height: 139px;
+  margin: 0;
+  padding: 0 42px 8px;
+  color: #005ad8;
+  font-size: 42px;
+  font-weight: 950;
+  align-items: center;
+  background: url("assets/UI/遊戲結束/遊戲結束_雙方比分底圖.png") center / contain no-repeat;
+  border: 0;
+  border-radius: 0;
+  transform: translateX(-50%);
+}
+
+.final-score div:nth-child(2) {
+  color: #d90f0a;
+}
+
+.final-score strong {
+  font-size: 90px;
+  line-height: 1;
+}
+
+.final-result-lockup {
+  position: absolute;
+  left: 50%;
+  top: 430px;
+  width: 989px;
+  height: 301px;
+  transform: translateX(-50%);
+}
+
+.final-result-lockup::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/UI/遊戲結束/遊戲結束_公布結果底圖.png") center / contain no-repeat;
+}
+
+.final-result-lockup img {
+  display: none;
+}
+
+.final-panel .winner-line {
+  position: absolute;
+  left: 0;
+  top: 72px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 130px;
+  margin: 0;
+  padding: 0 20px 8px;
+  color: #005ad8;
+  font-size: 90px;
+  font-weight: 1000;
+  -webkit-text-stroke: 10px #fffaf0;
+  background: none;
+  isolation: isolate;
+  paint-order: stroke fill;
+  text-align: center;
+  text-shadow: none;
+}
+
+.final-panel .winner-line::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  padding: 0 20px 8px;
+  color: transparent;
+  -webkit-text-stroke: 10px transparent;
+  paint-order: stroke fill;
+  text-align: center;
+  text-shadow:
+    0 8px 0 rgba(94, 56, 18, 0.42),
+    0 14px 10px rgba(57, 32, 10, 0.3),
+    0 18px 18px rgba(57, 32, 10, 0.2);
+}
+
+.final-panel .winner-line.is-dog-winner {
+  color: #005ad8;
+  text-shadow: none;
+}
+
+.final-panel .winner-line.is-dog-winner::before {
+  text-shadow:
+    0 8px 0 rgba(0, 58, 137, 0.54),
+    0 14px 10px rgba(0, 38, 91, 0.32),
+    0 18px 18px rgba(0, 38, 91, 0.22);
+}
+
+.final-panel .winner-line.is-cat-winner {
+  color: #e72d2d;
+  text-shadow: none;
+}
+
+.final-panel .winner-line.is-cat-winner::before {
+  text-shadow:
+    0 8px 0 rgba(131, 0, 0, 0.54),
+    0 14px 10px rgba(88, 0, 0, 0.32),
+    0 18px 18px rgba(88, 0, 0, 0.22);
+}
+
+.final-actions {
+  position: absolute;
+  left: 50%;
+  top: 740px;
+  display: flex;
+  justify-content: center;
+  gap: 112px;
+  width: 389px;
+  z-index: 20;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.final-actions .primary-button,
+.final-actions .home-button {
+  display: block;
+  width: 389px;
+  height: 135px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: center / contain no-repeat;
+}
+
+.final-actions .home-button {
+  display: none !important;
+  pointer-events: none;
+}
+
+.final-actions .play-again-button {
+  background: url("assets/UI/遊戲結束/遊戲結束_再玩一次按鈕.png?v=20260628-49") center / contain no-repeat !important;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.final-actions .home-button {
+  background-image: url("assets/UI/遊戲結束/遊戲結束_回到首頁按鈕.png");
+}
+
+.final-side .final-side-emblem {
+  position: absolute;
+  left: 50%;
+  top: 435px;
+  width: auto;
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.final-side .final-side-status {
+  position: absolute;
+  left: 50%;
+  bottom: 63px;
+  width: 283px;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.final-side .player-avatar-stage {
+  top: 131px;
+}
+
+.final-side.is-loser {
+  filter: none;
+}
+
+
